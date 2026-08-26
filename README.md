@@ -1,139 +1,137 @@
-# 🧠VibeCode – AI-Powered Web IDE
+# 🧠 VibeCode – AI-Powered Web IDE
 
-
-
-**VibeCode Editor** is a blazing-fast, AI-integrated web IDE built entirely in the browser using **Next.js App Router**, **WebContainers**, **Monaco Editor**, and **local LLMs via Ollama**. It offers real-time code execution, an AI-powered chat assistant, and support for multiple tech stacks — all wrapped in a stunning developer-first UI.
+**VibeCode** is a blazing-fast, cloud-ready, AI-integrated web IDE built in the browser using **Next.js 15 (App Router)**, **WebContainers**, **Monaco Editor**, and **Google Gemini API** (with a fallback to **local Ollama LLMs**). It features real-time in-browser code execution, an interactive terminal, and a smart AI assistant sidebar.
 
 ---
 
-## 🚀 Features
+## 🚀 Key Features
 
-- 🔐 **OAuth Login with NextAuth** – Supports Google & GitHub login.
-- 🎨 **Modern UI** – Built with TailwindCSS & ShadCN UI.
-- 🌗 **Dark/Light Mode** – Seamlessly toggle between themes.
-- 🧱 **Project Templates** – Choose from React, Next.js, Express, Hono, Vue, or Angular.
-- 🗂️ **Custom File Explorer** – Create, rename, delete, and manage files/folders easily.
-- 🖊️ **Enhanced Monaco Editor** – Syntax highlighting, formatting, keybindings, and AI autocomplete.
-- 💡 **AI Suggestions with Ollama** – Local models give you code completion on `Ctrl + Space` or double `Enter`. Accept with `Tab`.
-- ⚙️ **WebContainers Integration** – Instantly run frontend/backend apps right in the browser.
-- 💻 **Terminal with xterm.js** – Fully interactive embedded terminal experience.
-- 🤖 **AI Chat Assistant** – Share files with the AI and get help, refactors, or explanations.
+*   👤 **OAuth Authentication** – Secure login using NextAuth v5 (Auth.js) with GitHub & Google OAuth.
+*   🗂️ **Dynamic Project Explorer** – Full file tree management (create, rename, delete files/directories).
+*   🎨 **Interactive Dashboard** – Manage your playgrounds with real-time search and template filters (React, Next.js, Express, Hono, Vue, Angular).
+*   ⚙️ **In-Browser WebContainers** – Run Node.js runtimes, install npm packages, and execute server-side or client-side code directly in your browser.
+*   💻 **Embedded xterm.js Terminal** – Fully interactive shell linked directly to the WebContainer runtime.
+*   🖊️ **Monaco Code Editor** – Pro-level code editing with syntax highlighting, auto-formatting, and intelligent completions.
+*   🤖 **Dual-Mode AI Engine**:
+    *   **Primary (Cloud)**: Powered by Google Gemini (`gemini-2.5-flash`) for instant, high-quality code completion and chat responses.
+    *   **Secondary (Local)**: Automatically falls back to local Ollama (`codellama:latest`) if no cloud API key is present.
+*   💡 **AI Code Completion** – Trigger code completions with `Ctrl + Space` or double `Enter`, and accept recommendations with `Tab`.
+*   💬 **AI Chat Assistant** – A sidebar chat module that understands your project files and helps write, explain, or refactor code.
 
 ---
 
 ## 🧱 Tech Stack
 
 <p align="center">
-
-<!-- Framework & Language -->
-<img src="https://skillicons.dev/icons?i=nextjs,typescript,javascript" />
-
-<!-- UI & Styling -->
-<img src="https://skillicons.dev/icons?i=tailwind,html,css" />
-
-<!-- Authentication & Database -->
-<img src="https://skillicons.dev/icons?i=github,mongodb" />
-
-<!-- Development Tools -->
-<img src="https://skillicons.dev/icons?i=docker,nodejs,npm" />
-
+  <!-- Framework & Language -->
+  <img src="https://skillicons.dev/icons?i=nextjs,typescript,javascript" />
+  <!-- UI & Styling -->
+  <img src="https://skillicons.dev/icons?i=tailwind,html,css" />
+  <!-- Authentication & Database -->
+  <img src="https://skillicons.dev/icons?i=github,mongodb" />
+  <!-- Development Tools -->
+  <img src="https://skillicons.dev/icons?i=nodejs,npm,prisma" />
 </p>
 
 | Layer | Technology |
-|------|------------|
-| ⚛️ Framework | Next.js 15 (App Router) |
-| 🟦 Language | TypeScript |
-| 🎨 Styling | TailwindCSS + ShadCN UI |
-| 🔐 Authentication | NextAuth with Google & GitHub OAuth |
-| 🖊️ Code Editor | Monaco Editor |
-| 🤖 AI Suggestions | Ollama Local LLMs |
-| ⚙️ Runtime | WebContainers |
-| 💻 Terminal | xterm.js |
-| 🍃 Database | MongoDB |
-| 📦 Package Manager | npm |
-| 🐳 Local AI Runtime | Docker |
+|---|---|
+| **Framework** | Next.js 15 (App Router) |
+| **Language** | TypeScript |
+| **Database ORM** | Prisma Client (MongoDB) |
+| **Authentication** | NextAuth v5 (Auth.js) |
+| **AI Backend** | Google Gemini API + Ollama (Local Fallback) |
+| **IDE Engine** | Monaco Editor |
+| **Client Runtime** | WebContainers |
+| **Terminal** | xterm.js |
+
 ---
 
-## 🛠️ Getting Started
+## 🛠️ Getting Started (Local Development)
 
-### 1. Clone the Repo
-
+### 1. Clone the Repository
 ```bash
-git clone https://github.com/your-username/VibeCode.git
+git clone https://github.com/Samar-111/VibeCode.git
 cd VibeCode
-````
+```
 
 ### 2. Install Dependencies
-
 ```bash
 npm install
 ```
 
-### 3. Set Up Environment Variables
-
-Create a `.env.local` file using the template:
-
-```bash
-cp .env.example .env.local
-```
-
-Then, fill in your credentials:
-
+### 3. Configure Local Environment
+Create a `.env.local` file in the root directory:
 ```env
-AUTH_SECRET=your_auth_secret
-AUTH_GOOGLE_ID=your_google_client_id
-AUTH_GOOGLE_SECRET=your_google_secret
-AUTH_GITHUB_ID=your_github_client_id
-AUTH_GITHUB_SECRET=your_github_secret
-DATABASE_URL=your_mongodb_connection_string
-NEXTAUTH_URL=http://localhost:3000
+DATABASE_URL="mongodb://127.0.0.1:27017/vibecode?replicaSet=rs0"
+AUTH_SECRET="your_generate_secret_phrase"
+
+# GitHub OAuth
+AUTH_GITHUB_ID="your_github_client_id"
+# GitHub Client Secret
+AUTH_GITHUB_SECRET="your_github_client_secret"
+
+# Google OAuth (Optional)
+AUTH_GOOGLE_ID="your_google_client_id"
+# Google Client Secret
+AUTH_GOOGLE_SECRET="your_google_client_secret"
+
+# Google Gemini API (Optional, falls back to Ollama if omitted)
+GEMINI_API_KEY="your_gemini_api_key"
 ```
 
-### 4. Start Local Ollama Model
-
-Make sure [Ollama](https://ollama.com/) and Docker are installed, then run:
-
+### 4. Push Database Schema
+Ensure MongoDB is running locally, then push the Prisma schema:
 ```bash
-ollama run codellama
+npx prisma db push
 ```
 
-Or use your preferred model that supports code generation.
-
-### 5. Run the Development Server
-
+### 5. Run the App
 ```bash
 npm run dev
 ```
-
-Visit `http://localhost:3000` in your browser.
-
+Open `http://localhost:3000` to access the editor.
 
 ---
 
-## 🎯 Keyboard Shortcuts
+## ☁️ Production Deployment (Vercel)
 
-* `Ctrl + Space` or `Double Enter`: Trigger AI suggestions
-* `Tab`: Accept AI suggestion
-* `/`: Open Command Palette (if implemented)
+### 1. MongoDB Atlas Setup
+1. Create a free cluster on [MongoDB Atlas](https://www.mongodb.com/cloud/atlas).
+2. Go to **Network Access** and add `0.0.0.0/0` to allow Vercel to connect.
+3. Obtain your connection string. Make sure to specify a database name (e.g. `/vibecode`) in the path:
+   `mongodb+srv://<username>:<password>@<cluster>.mongodb.net/vibecode?retryWrites=true&w=majority`
+
+### 2. Register OAuth Apps
+*   **GitHub**: Go to Developer Settings -> OAuth Apps. Set Homepage to your Vercel URL and authorization callback to `https://<your-vercel-domain>/api/auth/callback/github`.
+*   **Google**: Go to Google Cloud Console -> Credentials. Set Javascript origins to your Vercel URL and redirect URIs to `https://<your-vercel-domain>/api/auth/callback/google`.
+
+### 3. Configure Vercel Environment Variables
+Add the following keys under **Project Settings -> Environment Variables** on Vercel:
+*   `DATABASE_URL` (Your MongoDB Atlas URL)
+*   `AUTH_SECRET` (A secure random string for AuthJS encryption)
+*   `AUTH_GITHUB_ID` & `AUTH_GITHUB_SECRET` (GitHub credentials)
+*   `AUTH_GOOGLE_ID` & `AUTH_GOOGLE_SECRET` (Google credentials, optional)
+*   `GEMINI_API_KEY` (Your Gemini API Key, optional)
+
+*Note: In NextAuth v5, `AUTH_URL` and `NEXTAUTH_URL` are not needed on Vercel as they are automatically resolved.*
+
+### 4. Deploy and Push Schema
+Run the database sync against your MongoDB Atlas cluster from your terminal:
+```bash
+# Temporarily paste your Atlas url in your local .env, then run:
+npx prisma db push
+```
+
+Deploy your changes to Vercel. Next.js will build, package the starter templates via file-tracing rules, and launch your application!
 
 ---
 
+## ⌨️ IDE Keyboard Shortcuts
 
+*   `Ctrl + Space` / `Double Enter`: Request AI inline code suggestion.
+*   `Tab`: Accept the inline code suggestion.
 
 ---
 
 ## 📄 License
-
 This project is licensed under the [MIT License](LICENSE).
-
----
-
-## 🙏 Acknowledgements
-
-* [Monaco Editor](https://microsoft.github.io/monaco-editor/)
-* [Ollama](https://ollama.com/) – for offline LLMs
-* [WebContainers](https://webcontainers.io/)
-* [xterm.js](https://xtermjs.org/)
-* [NextAuth.js](https://next-auth.js.org/)
-
-```
