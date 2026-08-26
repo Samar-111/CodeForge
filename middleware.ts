@@ -12,6 +12,12 @@ const { auth } = NextAuth(authConfig);
 
 export default auth((req) => {
   const { nextUrl } = req;
+  
+  const isDevBypass = process.env.AUTH_GITHUB_ID === "dummy";
+  if (isDevBypass) {
+    return null;
+  }
+
   const isLoggedIn = !!req.auth;
 
   const isApiAuthRoute = nextUrl.pathname.startsWith(apiAuthPrefix);

@@ -89,7 +89,7 @@ const MainPlaygroundPage = () => {
     error: containerError,
     instance,
     writeFileSync,
-    // @ts-ignore
+    // @ts-expect-error - WebContainer custom hook return type mismatch
   } = useWebContainer({ templateData });
 
   const lastSyncedContent = useRef<Map<string, string>>(new Map());
@@ -201,20 +201,18 @@ const MainPlaygroundPage = () => {
           JSON.stringify(latestTemplateData)
         );
 
-        // @ts-ignore
-          const updateFileContent = (items: any[]) =>
-            // @ts-ignore
-          items.map((item) => {
-            if ("folderName" in item) {
-              return { ...item, items: updateFileContent(item.items) };
-            } else if (
-              item.filename === fileToSave.filename &&
-              item.fileExtension === fileToSave.fileExtension
-            ) {
-              return { ...item, content: fileToSave.content };
-            }
-            return item;
-          });
+          const updateFileContent = (items: (TemplateFile | TemplateFolder)[]): (TemplateFile | TemplateFolder)[] =>
+            items.map((item) => {
+              if ("folderName" in item) {
+                return { ...item, items: updateFileContent(item.items) };
+              } else if (
+                item.filename === fileToSave.filename &&
+                item.fileExtension === fileToSave.fileExtension
+              ) {
+                return { ...item, content: fileToSave.content };
+              }
+              return item;
+            });
         updatedTemplateData.items = updateFileContent(
           updatedTemplateData.items
         );
@@ -228,8 +226,8 @@ const MainPlaygroundPage = () => {
           }
         }
 
-           const newTemplateData = await saveTemplateData(updatedTemplateData);
-        setTemplateData(newTemplateData || updatedTemplateData);
+            await saveTemplateData(updatedTemplateData);
+            setTemplateData(updatedTemplateData);
 // Update open files
         const updatedOpenFiles = openFiles.map((f) =>
           f.id === targetFileId
