@@ -37,6 +37,7 @@ const nextConfig: NextConfig = {
   },
   outputFileTracingIncludes: {
     "/api/template/[id]": ["./vibecode-starters/**/*"],
+    "/api/template/[id]/route": ["./vibecode-starters/**/*"],
   },
   reactStrictMode:false
 };

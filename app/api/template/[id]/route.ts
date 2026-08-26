@@ -8,6 +8,16 @@ import path from "path";
 import fs from "fs/promises";
 import { NextRequest } from "next/server";
 
+// Force Vercel's NFT tracer to bundle the starter templates
+const _forceTrace = () => {
+  path.join(process.cwd(), "vibecode-starters/react-ts");
+  path.join(process.cwd(), "vibecode-starters/nextjs-new");
+  path.join(process.cwd(), "vibecode-starters/express-simple");
+  path.join(process.cwd(), "vibecode-starters/vue");
+  path.join(process.cwd(), "vibecode-starters/hono-nodejs-starter");
+  path.join(process.cwd(), "vibecode-starters/angular");
+};
+
 function validateJsonStructure(data: unknown): boolean {
   try {
     JSON.parse(JSON.stringify(data)); // Ensures it's serializable
