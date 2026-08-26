@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { templatePaths } from "@/lib/template";
 import path from "path";
 import fs from "fs/promises";
+import os from "os";
 import { NextRequest } from "next/server";
 
 // Force Vercel's NFT tracer to bundle the starter templates
@@ -56,7 +57,7 @@ const playground = await db.playground.findUnique({
 
   try {
     const inputPath = path.join(process.cwd() , templatePath);
-    const outputFile = path.join(process.cwd() , `output/${templateKey}.json`);
+    const outputFile = path.join(os.tmpdir() , `${templateKey}.json`);
 
     await saveTemplateStructureToJson(inputPath , outputFile);
     const result = await readTemplateStructureFromJson(outputFile);
