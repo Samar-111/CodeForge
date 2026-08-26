@@ -1,6 +1,7 @@
 # 🧠 VibeCode – AI-Powered Web IDE
 
 **VibeCode** is a blazing-fast, cloud-ready, AI-integrated web IDE built in the browser using **Next.js 15 (App Router)**, **WebContainers**, **Monaco Editor**, and **Google Gemini API** (with a fallback to **local Ollama LLMs**). It features real-time in-browser code execution, an interactive terminal, and a smart AI assistant sidebar.
+LIVE LINK- https://vibe-code-sage.vercel.app/
 
 ---
 
