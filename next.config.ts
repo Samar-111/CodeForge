@@ -35,6 +35,11 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
+  experimental: {
+    outputFileTracingIncludes: {
+      "/api/template/[id]": ["./vibecode-starters/**/*"],
+    },
+  },
   reactStrictMode:false
 };
 
