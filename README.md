@@ -135,4 +135,4 @@ Deploy your changes to Vercel. Next.js will build, package the starter templates
 ---
 
 ## 📄 License
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the [MIT License]
