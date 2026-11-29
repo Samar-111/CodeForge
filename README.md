@@ -46,7 +46,8 @@ LIVE LINK- https://vibe-code-sage.vercel.app/
 | **Terminal** | xterm.js |
 
 ---
-##ScreenShots
+## ScreenShots
+
 <img width="1917" height="972" alt="Screenshot 2026-11-29 140424" src="https://github.com/user-attachments/assets/43f1f5e2-b053-40d6-88d9-c8a9d9370a01" />
 <img width="1913" height="972" alt="Screenshot 2026-11-29 140437" src="https://github.com/user-attachments/assets/ae1e3087-fa30-42b3-becc-48eaadebb86b" />
 <img width="1917" height="967" alt="Screenshot 2026-11-29 140506" src="https://github.com/user-attachments/assets/4f23c2e5-340e-4b22-820a-e1147d13d3f7" />
